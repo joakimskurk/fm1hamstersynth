@@ -54,8 +54,14 @@ make site                                           # nettsiden i build/site (me
 ```
 
 Verktøykjeden (JieLi) og SDK-en: [docs/DINGHY_README.md](docs/DINGHY_README.md). CI bygger pakken på hver push
-(artefaktet `packages`) og legger ut nettsiden fra `main`. En tagg `vX.Y` lager en utgivelse. SMK-37:
-`./build.sh --board smk37`.
+(artefaktet `packages`) og legger ut nettsiden fra `main`. En tagg `vX.Y` lager en utgivelse
+([Releases](https://github.com/joakimskurk/fm1hamstersynth/releases)); kjør så bygget på `main` én gang til (Actions →
+build → Run workflow), så tilbyr nettsiden den. SMK-37: `./build.sh --board smk37`.
+
+- **Versjonen** står nederst på siste hjelpeside (hold HOME): `1.0` for en utgivelse, `DEV-` og commiten ellers.
+- **Tilbake til M-VAVEs egen firmware:** [FM-1 Firmware Hub](https://thefirmwarehub.com).
+- **Noe rart?** [Si fra](https://github.com/joakimskurk/fm1hamstersynth/issues), særlig om skjermen på en nyere FM-1
+  (logo under skjermen).
 
 ## Slik spiller du
 

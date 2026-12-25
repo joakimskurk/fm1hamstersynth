@@ -10,7 +10,7 @@ OUT=build/host
 mkdir -p "$OUT" build/audio
 fail=0
 run() { echo "== $1"; shift; "$@" || fail=1; }
-CF="-O2 -Wall -Wextra -Werror -Wno-unused-function -Wno-unused-parameter -Wno-sign-compare -Wno-missing-field-initializers -DDINGHY_HOST -DAPP_VER=\"test\" -Ifirmware/hal -Ifirmware/src -Ifirmware/gen"
+CF="-O2 -Wall -Wextra -Werror -Wno-unused-function -Wno-unused-parameter -Wno-sign-compare -Wno-missing-field-initializers -DDINGHY_HOST -DAPP_VER='\"test\"' -Ifirmware/hal -Ifirmware/src -Ifirmware/gen"
 P=tests/ham/check_ham.py
 
 run "firmware/gen/ham_tables.h is what tools/gen_ham_tables.py makes" python3 tools/gen_ham_tables.py --check

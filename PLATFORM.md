@@ -22,7 +22,7 @@ Kept small, so a later Dinghy can be merged by diffing these files.
 | file | change |
 | --- | --- |
 | `firmware/src/dinghy.c` | renamed `hamster.c`: the app; `APP_NAME "HAMSTERSYNTH"`, `STORE_MAGIC` "HAMR"; with it `ham_engine.h`, `ham_draw.h` and `firmware/gen/ham_*.h` |
-| `tools/build.py` | compiles `hamster.c`; outputs `hamstersynth.*` and `hamstersynth.syms` (the symbol table: `tools/emu_hamster.sh` reads the engine's state by its address); identity `FM-1_902`, one for every build (`SMK-37 Pro_902` on the SMK-37); loader screen "HAMSTERSYNTH" in `0xF54A`; data family `HAMSTER` |
+| `tools/build.py` | compiles `hamster.c`; outputs `hamstersynth.*` and `hamstersynth.syms` (the symbol table: `tools/emu_hamster.sh` reads the engine's state by its address); identity `FM-1_902`, one for every build; a build that is not a release has `APP_VER` `dev-<commit>` (Dinghy: `0.0`) (`SMK-37 Pro_902` on the SMK-37); loader screen "HAMSTERSYNTH" in `0xF54A`; data family `HAMSTER` |
 | `build.sh` | a comment |
 | `tests/run_host.sh` | builds `hamster.c` as `build/host/hamstersynth` |
 | `tests/run_tests.sh` | `hamstersynth.*` names; the SMK-37 packages' identities `_902` |

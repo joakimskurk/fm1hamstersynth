@@ -848,11 +848,12 @@ static const char *const HELP[4][10][2] = {
      {"HOLD SAVE", "OPPSETT"}, {"HOME", "HJEM · SKILT"}, {"HOLD HOME", "DENNE HJELPEN"}},
     {{"KNOTT 1", "LYS"}, {"KNOTT 2", "LENGDE"}, {"KNOTT 3", "PIP"}, {"KNOTT 4", "ROM"},
      {"REC + PLAY", "KNOTTENE TAS OPP"}, {"HOLD ENV", "SLETT LYD-OPPTAK"}, {"HOLD SAVE", "SWING/NIVÅ/MIDI"},
-     {"ARP", "MELODI / SUB"}, {"SUB", "DEN CHUBBY: BASS"}, {0, 0}},
+     {"ARP", "MELODI / SUB"}, {"SUB", "DEN CHUBBY: BASS"}, {"VERSJON", APP_VER}},
 };
 static void draw_help(void)
 {
-    uint32_t i;
+    uint32_t i, k;
+    char t[32];
     fb_rect(0, Y_HAM, 240, 240 - Y_HAM, C_INK2);
     fb_text(8, 30, HELP_TITLE[help_page], C_YELLOW, 2);
     for (i = 0; i < 4u; i++)                    /* which page: four dots */
@@ -861,7 +862,12 @@ static void draw_help(void)
         int32_t y = 52 + (int32_t)i * 18, w = sf_px(HELP[help_page][i][0], 2) + 10;
         fb_pill(8, y, w, 15, C_CREAM2);         /* the key, as a key */
         sf_text(13, y + 3, HELP[help_page][i][0], C_INK, 2);
-        sf_text(106, y + 3, HELP[help_page][i][1], C_CREAM2, 2);
+        for (k = 0; HELP[help_page][i][1][k] && k < sizeof t - 1u; k++) {   /* (in capitals: the version's "dev-") */
+            char c = HELP[help_page][i][1][k];
+            t[k] = c >= 'a' && c <= 'z' ? (char)(c - 'a' + 'A') : c;
+        }
+        t[k] = 0;
+        sf_text(106, y + 3, t, C_CREAM2, 2);
     }
 }
 
